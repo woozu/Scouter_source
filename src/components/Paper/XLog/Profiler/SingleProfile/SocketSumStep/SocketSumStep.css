@@ -1,0 +1,13 @@
+.socket-sum-step .message-content {
+    padding: 9px 5px;
+    color: #FCD116;
+}
+
+.narrow .socket-sum-step .message-content {
+    padding: 2px 5px;
+}
+
+.socket-sum-step .message-content > span {
+
+}
+

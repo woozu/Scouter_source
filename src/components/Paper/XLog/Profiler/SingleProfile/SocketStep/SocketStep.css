@@ -1,0 +1,12 @@
+.socket-step .message-content {
+    padding: 9px 5px;
+    color: #FCD116;
+}
+
+.narrow .socket-step .message-content {
+    padding: 2px 5px;
+}
+.socket-step .message-content > span {
+
+}
+

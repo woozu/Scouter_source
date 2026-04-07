@@ -1,0 +1,45 @@
+.sql2-step .sql-statement {
+    padding: 10px;
+    line-height: 140%;
+    color: #0000C3;
+}
+
+.narrow .sql2-step .sql-statement {
+    padding: 3px 10px;
+    line-height: 100%;
+}
+
+.sql2-step .sql-statement .prefix {
+    color: darkgreen;
+}
+
+.sql2-step .sql-statement .param {
+    color: #207ce5;
+}
+
+.sql2-step .sql-statement {
+    white-space: nowrap;
+}
+
+.sql2-step .sql-statement.formatter {
+    white-space: pre;
+}
+
+.xlog-steps.wrap .sql2-step .sql-statement {
+    white-space: normal;
+    word-break: break-all;
+}
+
+.xlog-steps.wrap .sql2-step .sql-statement.formatter {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.sql2-step .sql-param {
+    padding: 0 10px 10px;
+}
+
+
+
+
+
