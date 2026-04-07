@@ -1,0 +1,62 @@
+/* SCOUTER PAPER - Jennifer Style Dark Theme 
+  배경: 다크 네이비 / 포인트: 노란색
+*/
+
+/* 1. 전체 배경 및 기본 글자색 */
+html.theme-gray, .theme-gray body {
+    background: #1c222b !important; /* 눈이 편안한 짙은 네이비 */
+    color: #e6edf3 !important;      /* 밝은 회색 계열 글자 */
+}
+
+/* 2. 상단 메뉴바 */
+.theme-gray .menu-div {
+    background-color: #161b22 !important;
+    border-bottom: 1px solid #30363d;
+}
+
+/* 3. 대시보드 위젯(박스) */
+.theme-gray .react-grid-item {
+    background-color: #242b35 !important;
+    border: 1px solid #30363d !important;
+    color: #ffffff !important;
+}
+
+/* 4. 그래프 및 차트 가독성 설정 */
+.theme-gray .grid-x path,
+.theme-gray .grid-x line,
+.theme-gray .axis-x line,
+.theme-gray .grid-y path,
+.theme-gray .grid-y line,
+.theme-gray .axis-y line {
+    stroke: #444c56 !important; /* 그래프 격자선 */
+}
+
+.theme-gray .axis-x text,
+.theme-gray .axis-y text {
+    fill: #adbac7 !important; /* 차트 축 숫자 및 글자 */
+}
+
+/* 5. 포인트 컬러 (노란색) */
+.theme-gray .scrollbar::-webkit-scrollbar-thumb {
+    background-color: #f7d046 !important; /* 스크롤바 */
+}
+
+.theme-gray .instance-selector .instance-list div.instance.selected,
+.theme-gray .instance-selector .host-list div.host.active {
+    background-color: #f7d046 !important; /* 선택된 항목 */
+    color: #1c222b !important;
+    font-weight: bold;
+}
+
+/* 6. 기타 팝업 및 컨트롤러 */
+.theme-gray .popup-div, 
+.theme-gray .controller-wrapper {
+    background-color: #1c222b !important;
+    border: 1px solid #30363d;
+}
+
+/* 기존 프로젝트 스타일 유지 */
+.theme-gray .xlog-viewer .axis-x path,
+.theme-gray .xlog-viewer .axis-y path {
+    stroke: #adbac7;
+}

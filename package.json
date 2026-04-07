@@ -1,0 +1,133 @@
+{
+  "name": "scouter-page",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "autoprefixer": "7.1.6",
+    "axios": "^0.18.1",
+    "babel-core": "6.26.0",
+    "babel-eslint": "7.2.3",
+    "babel-jest": "20.0.3",
+    "babel-loader": "7.1.2",
+    "babel-preset-react-app": "^3.1.0",
+    "babel-runtime": "6.26.0",
+    "big-integer": "^1.6.48",
+    "body-scroll-lock": "^2.6.1",
+    "bootstrap": "^3.4.0",
+    "case-sensitive-paths-webpack-plugin": "2.1.1",
+    "chalk": "1.1.3",
+    "color-js": "^1.0.5",
+    "copy-to-clipboard": "^3.0.8",
+    "css-loader": "0.28.7",
+    "d3": "^4.12.0",
+    "d3-scale-chromatic": "^1.3.3",
+    "d3-tip": "^0.9.1",
+    "detect-browser": "^2.1.0",
+    "dotenv": "4.0.0",
+    "eslint": "^4.18.2",
+    "eslint-config-react-app": "^2.0.1",
+    "eslint-loader": "1.9.0",
+    "eslint-plugin-flowtype": "2.39.1",
+    "eslint-plugin-import": "2.8.0",
+    "eslint-plugin-jsx-a11y": "5.1.1",
+    "eslint-plugin-react": "7.4.0",
+    "extract-text-webpack-plugin": "3.0.2",
+    "file-loader": "1.1.5",
+    "font-awesome": "^4.7.0",
+    "fs-extra": "3.0.1",
+    "html-webpack-plugin": "2.29.0",
+    "jest": "20.0.4",
+    "jquery": "^3.2.1",
+    "lodash": "^4.17.15",
+    "moment": "^2.23.0",
+    "numeral": "^2.0.6",
+    "object-assign": "4.1.1",
+    "postcss-flexbugs-fixes": "3.2.0",
+    "postcss-loader": "2.0.8",
+    "promise": "8.0.1",
+    "raf": "3.4.0",
+    "react": "^16.7.0",
+    "react-color": "^2.13.8",
+    "react-datepicker": "^1.8.0",
+    "react-dev-utils": "^4.2.3",
+    "react-dnd": "^2.5.4",
+    "react-dnd-html5-backend": "^2.5.4",
+    "react-dom": "^16.7.0",
+    "react-drag-and-drop": "^2.4.0",
+    "react-draggable": "3.0.5",
+    "react-grid-layout": "^0.16.2",
+    "react-input-range": "^1.3.0",
+    "react-json-pretty": "^1.7.9",
+    "react-live-clock": "^2.0.2",
+    "react-moment": "^0.7.0",
+    "react-motion": "^0.5.2",
+    "react-redux": "^5.1.1",
+    "react-router-dom": "^4.2.2",
+    "react-splitter-layout": "^4.0.0",
+    "react-syntax-highlighter": "^10.2.0",
+    "react-time-format": "0.0.5",
+    "react-timeago": "^3.4.3",
+    "react-tooltip": "^3.9.0",
+    "react-transition-group": "^2.5.1",
+    "reconnecting-websocket": "^3.2.2",
+    "redux": "^3.7.2",
+    "sql-formatter": "^2.3.2",
+    "style-loader": "0.19.0",
+    "sw-precache-webpack-plugin": "0.11.4",
+    "url-loader": "0.6.2",
+    "url-search-params-polyfill": "^2.0.3",
+    "webpack": "3.8.1",
+    "webpack-dev-server": "2.9.4",
+    "webpack-manifest-plugin": "1.3.2",
+    "whatwg-fetch": "2.0.3"
+  },
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build": "node scripts/build.js",
+    "postbuild": "cd build; zip -r ../scouter-paper.zip *;cp ../scouter-paper.zip ../docker/",
+    "test": "node scripts/test.js --env=jsdom"
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.{js,jsx,mjs}"
+    ],
+    "setupFiles": [
+      "<rootDir>/config/polyfills.js"
+    ],
+    "testMatch": [
+      "<rootDir>/src/**/__tests__/**/*.{js,jsx,mjs}",
+      "<rootDir>/src/**/?(*.)(spec|test).{js,jsx,mjs}"
+    ],
+    "testEnvironment": "node",
+    "testURL": "http://localhost",
+    "transform": {
+      "^.+\\.(js|jsx|mjs)$": "<rootDir>/node_modules/babel-jest",
+      "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
+      "^(?!.*\\.(js|jsx|mjs|css|json)$)": "<rootDir>/config/jest/fileTransform.js"
+    },
+    "transformIgnorePatterns": [
+      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|mjs)$"
+    ],
+    "moduleNameMapper": {
+      "^react-native$": "react-native-web"
+    },
+    "moduleFileExtensions": [
+      "web.js",
+      "mjs",
+      "js",
+      "json",
+      "web.jsx",
+      "jsx",
+      "node"
+    ]
+  },
+  "babel": {
+    "presets": [
+      "react-app"
+    ]
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "homepage": "."
+}

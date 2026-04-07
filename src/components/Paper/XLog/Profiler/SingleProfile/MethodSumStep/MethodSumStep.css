@@ -1,0 +1,13 @@
+.method-sum-step .message-content {
+    padding: 9px 5px;
+    color: #603311;
+}
+
+.narrow .method-sum-step .message-content {
+    padding: 2px 5px;
+}
+
+.method-sum-step .message-content > span {
+
+}
+
