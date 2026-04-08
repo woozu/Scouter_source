@@ -1,106 +1,44 @@
 import React, {Component} from 'react';
 import './ActiveServiceList.css';
-import {connect} from 'react-redux';
-import {withRouter} from 'react-router-dom';
-import numeral from "numeral";
-
-const layout = [
-
-    // {
-    //     key: "objName",
-    //     name: "OBJECT NAME"
-    // },
-    {
-        key: "serviceName",
-        name: "SERVICE"
-    },
-    {
-        key: "elapsed",
-        name: "ELAPSED",
-        type: "ms"
-    },
-    {
-        key: "note",
-        name: "NOTE",
-    },
-    {
-        key: "ipaddr",
-        name: "IP ADDRESS"
-    },
-    {
-        key: "cpu",
-        name: "CPU",
-        type: "ms"
-    },
-    {
-        key: "threadStatus",
-        name: "STATE"
-    },
-    {
-        key: "threadName",
-        name: "THREAD NAME"
-    }
-
-];
 
 class ActiveServiceList extends Component {
-
-    dateFormat = null;
-    fullTimeFormat = null;
-
-    componentDidMount() {
-        this.dateFormat = this.props.config.dateFormat;
-        this.fullTimeFormat = this.props.config.dateFormat + " " + this.props.config.timeFormat;
-    }
-
-    getClassName = (key, elap) =>{
-        if( key !== 'elapsed') {
-            return '';
-        } else if( elap <= 3000 ){
-            return 'short';
-        } else if( elap >= 3000 && elap <= 7000){
-            return 'medium';
-        } else if( elap > 7000 ){
-            return 'long';
-        }
-    };
-
-    getRow = (row, i) => {
-        return layout.map((meta, j) => {
-            let className = meta.key;
-            if (meta.type === "number") {
-                return <span className={className} key={j} >{numeral(row[meta.key]).format(this.props.config.numberFormat)}</span>
-            } else if (meta.type === "ms") {
-                return <span className={className + " " + this.getClassName(className,row[meta.key])} key={j}>
-                        {numeral(row[meta.key]).format(this.props.config.numberFormat)} ms
-                     </span>
-            } else {
-                return <span className={className} key={j} >{row[meta.key]}</span>
-            }
-        });
-    };
-    getHeader = () => {
-        return layout.map((meta, j) => {
-            return <span key={j}>{meta.name}</span>
-        });
-    };
     render() {
+        const { active } = this.props;
+        // JMeter 부하 테스트 시 응답이 빠르므로 기준을 1초, 3초로 하향 조정
+        const groups = {
+            normal: active.filter(s => s.elapsed <= 1000).length,
+            warning: active.filter(s => s.elapsed > 1000 && s.elapsed <= 3000).length,
+            fatal: active.filter(s => s.elapsed > 3000).length
+        };
+        const max = Math.max(groups.normal, groups.warning, groups.fatal, 1);
+
         return (
-            <div className="active-service-list">
-                <div className="row header">{this.getHeader()}</div>
-                {this.props.active && this.props.active.map((_th, i) => {
-                    return <div onClick={() => this.props.rowClick(_th, i)} key={i} className={"row " + (this.props.selectedRowIndex === i ? "selected" : "")}>{this.getRow(_th, i)}</div>;
-                })}
+            <div className="active-chart-wrapper">
+                <div className="bar-flex-container">
+                    <div className="bar-group">
+                        <div className="bar normal-bar" style={{height: `${(groups.normal / max) * 100}%`, minHeight: groups.normal > 0 ? '10px' : '0'}}>
+                            <span className="count-label">{groups.normal}</span>
+                        </div>
+                        <span className="axis-label">0-1s</span>
+                    </div>
+                    <div className="bar-group">
+                        <div className="bar warning-bar" style={{height: `${(groups.warning / max) * 100}%`, minHeight: groups.warning > 0 ? '10px' : '0'}}>
+                            <span className="count-label">{groups.warning}</span>
+                        </div>
+                        <span className="axis-label">1-3s</span>
+                    </div>
+                    <div className="bar-group">
+                        <div className="bar fatal-bar" style={{height: `${(groups.fatal / max) * 100}%`, minHeight: groups.fatal > 0 ? '10px' : '0'}}>
+                            <span className="count-label">{groups.fatal}</span>
+                        </div>
+                        <span className="axis-label">3s+</span>
+                    </div>
+                </div>
+                <div className="chart-footer">
+                    TOTAL ACTIVE SERVICES: <span className="total-val">{active.length}</span>
+                </div>
             </div>
         );
     }
 }
-
-let mapStateToProps = (state) => {
-    return {
-        config: state.config
-    };
-};
-
-ActiveServiceList = connect(mapStateToProps, undefined)(ActiveServiceList);
-export default withRouter(ActiveServiceList);
+export default ActiveServiceList;
